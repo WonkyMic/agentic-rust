@@ -1,0 +1,34 @@
+[package]
+name = "agentic-api-server"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+# Core dependencies
+agentic-core = { path = "../core" }
+agentic-orchestrator = { path = "../orchestrator" }
+agentic-llm-service = { path = "../llm-service" }
+statistics-department = { path = "../departments/statistics" }
+
+# Web framework
+axum = { version = "0.8", features = ["json", "tokio"] }
+tower = { version = "0.4", features = ["limit", "load-shed", "timeout"] }
+tower-http = { version = "0.5", features = ["fs", "trace", "cors"] }
+
+# HTTP and JSON
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.11", features = ["json"] }
+
+# Async runtime
+tokio = { version = "1.0", features = ["full"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Database
+sqlx = { version = "0.7", features = ["runtime-tokio-rustls", "postgres", "uuid", "chrono"] }
+
+# Utilities
+anyhow = "1.0"
+uuid = { version = "1.0", features = ["v4", "serde"] }
+chrono = { version = "0.4", features = ["serde"] }

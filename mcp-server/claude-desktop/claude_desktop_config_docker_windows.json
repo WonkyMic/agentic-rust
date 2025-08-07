@@ -1,0 +1,58 @@
+{
+  "mcpServers": {
+    "agentic-financial-ai": {
+      "command": "C:\\devnull\\rust\\agentic-rust\\mcp-server\\claude-desktop\\mcp-docker-wrapper.bat",
+      "args": [],
+      "env": {
+        "RUST_LOG": "agentic_mcp_server=info"
+      },
+      "description": "Agentic Financial AI Assistant - Personal finance and FIRE planning (Docker)",
+      "prompts": [
+        {
+          "name": "fire_status",
+          "description": "Get current FIRE (Financial Independence, Retire Early) progress and recommendations"
+        },
+        {
+          "name": "budget_analysis", 
+          "description": "Analyze current budget and suggest optimizations"
+        },
+        {
+          "name": "investment_review",
+          "description": "Review investment portfolio and suggest improvements"
+        },
+        {
+          "name": "department_chat",
+          "description": "Chat with specific AI departments (Statistics, Research, Archive)"
+        }
+      ],
+      "tools": [
+        {
+          "name": "agentic/chat",
+          "description": "Chat with AI departments about financial topics"
+        },
+        {
+          "name": "agentic/fire_status", 
+          "description": "Get detailed FIRE calculation and progress"
+        },
+        {
+          "name": "agentic/departments",
+          "description": "List available AI departments and their capabilities"
+        },
+        {
+          "name": "agentic/ide/status_bar",
+          "description": "Get IDE status bar information"
+        },
+        {
+          "name": "agentic/ide/quick_actions",
+          "description": "Get available IDE quick actions"
+        }
+      ]
+    }
+  },
+  "global": {
+    "logging": {
+      "level": "info",
+      "file": "~/.config/claude-desktop/agentic-mcp-docker.log"
+    }
+  }
+}

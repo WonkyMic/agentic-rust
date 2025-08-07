@@ -1,0 +1,36 @@
+[package]
+name = "agentic-library"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+agentic-core = { path = "../../core" }
+tokio = { version = "1.0", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+anyhow = "1.0"
+tracing = "0.1"
+uuid = { version = "1.0", features = ["v4"] }
+async-trait = "0.1"
+chrono = { version = "0.4", features = ["serde"] }
+
+# Database support
+sqlx = { version = "0.7", features = ["postgres", "runtime-tokio-rustls", "chrono", "uuid", "json"] }
+pgvector = "0.3"
+
+# Web scraping and content processing
+reqwest = { version = "0.11", features = ["json"] }
+scraper = "0.18"
+url = "2.4"
+regex = "1.9"
+urlencoding = "2.1"
+
+# Simple vector embeddings (mock implementation for now)
+# TODO: Add proper embedding service integration later
+
+[dev-dependencies]
+tokio-test = "0.4"
+
+[features]
+default = []
+full-embeddings = []  # Feature flag for future full embedding implementation

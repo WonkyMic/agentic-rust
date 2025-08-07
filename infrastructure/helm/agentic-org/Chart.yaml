@@ -1,0 +1,39 @@
+apiVersion: v2
+name: agentic-org
+description: A Helm chart for Agentic Organization CLI
+
+# Chart version
+version: 0.1.0
+
+# Application version
+appVersion: "0.1.0"
+
+# Chart type
+type: application
+
+# Keywords
+keywords:
+  - agentic
+  - organization
+  - fire
+  - rust
+  - postgresql
+
+# Home
+home: https://github.com/your-org/agentic-rust
+
+# Maintainers
+maintainers:
+  - name: Agentic Team
+    email: team@agentic.org
+
+# Dependencies
+dependencies:
+  - name: postgresql
+    version: 12.x.x
+    repository: https://charts.bitnami.com/bitnami
+    condition: postgresql.enabled
+  - name: redis
+    version: 17.x.x
+    repository: https://charts.bitnami.com/bitnami
+    condition: redis.enabled

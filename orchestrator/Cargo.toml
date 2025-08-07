@@ -1,0 +1,18 @@
+[package]
+name = "agentic-orchestrator"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+agentic-core = { path = "../core" }
+agentic-llm-service = { path = "../llm-service" }
+statistics-department = { path = "../departments/statistics" }
+tokio = { workspace = true }
+async-trait = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }

@@ -1,0 +1,49 @@
+# Pi Node 2: Main Application Services
+version: '3.8'
+services:
+  agentic-app:
+    build:
+      context: ..
+      dockerfile: Dockerfile.arm64
+    environment:
+      - DATABASE_URL=postgresql://agentic:${POSTGRES_PASSWORD:-agentic}@pi1.tailnet:5432/agentic
+      - REDIS_URL=redis://pi1.tailnet:6379
+      - AGENTIC_DEPLOYMENT_MODE=hybrid
+      - AGENTIC_GPU_ENDPOINTS=gpu-host.tailnet:11434
+      - AGENTIC_CPU_FALLBACK_ENDPOINTS=pi3.tailnet:8080
+      - AGENTIC_CACHE_L1=pi1.tailnet:6379
+      - AGENTIC_CACHE_L2=pi4.tailnet:6380
+      - AGENTIC_TAILSCALE_ENABLED=true
+      - AGENTIC_LLM_ENABLED=true
+      - RUST_LOG=info
+    ports:
+      - "8080:8080"
+    volumes:
+      - /mnt/shared-storage/logs:/app/logs
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    restart: unless-stopped
+    depends_on:
+      - nginx-proxy
+
+  nginx-proxy:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./nginx.conf:/etc/nginx/nginx.conf:ro
+      - /mnt/shared-storage/ssl:/etc/ssl:ro
+      - nginx_cache:/var/cache/nginx
+    restart: unless-stopped
+
+volumes:
+  nginx_cache:
+
+networks:
+  default:
+    name: agentic-cluster
+    external: true

@@ -1,0 +1,115 @@
+{
+  "name": "kaya-extension",
+  "displayName": "Kaya Organizational Consultant",
+  "description": "VS Code extension for organizational capability improvement with Kaya",
+  "version": "0.1.0",
+  "publisher": "kaya",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Machine Learning"
+  ],
+  "keywords": [
+    "consultant",
+    "organizational",
+    "strategy",
+    "capabilities",
+    "decision-making"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "kaya.start",
+        "title": "Start Kaya Consultant",
+        "category": "Kaya"
+      },
+      {
+        "command": "kaya.askKaya",
+        "title": "Ask Kaya a Question",
+        "category": "Kaya"
+      },
+      {
+        "command": "kaya.teamInsights",
+        "title": "Get Team Insights from Kaya",
+        "category": "Kaya"
+      },
+      {
+        "command": "kaya.capabilityAssessment",
+        "title": "Assess Organizational Capabilities",
+        "category": "Kaya"
+      },
+      {
+        "command": "kaya.organizationalMemory",
+        "title": "Check Organizational Memory",
+        "category": "Kaya"
+      },
+      {
+        "command": "kaya.openChat",
+        "title": "Chat with Kaya",
+        "category": "Kaya"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "kaya",
+          "title": "Kaya Consultant",
+          "icon": "$(comment-discussion)"
+        }
+      ]
+    },
+    "views": {
+      "kaya": [
+        {
+          "id": "kaya.chatView",
+          "name": "Kaya Chat",
+          "type": "webview",
+          "icon": "$(comment-discussion)"
+        },
+        {
+          "id": "kaya.contextView",
+          "name": "Organizational Context",
+          "type": "tree",
+          "icon": "$(organization)"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Kaya",
+      "properties": {
+        "kaya.mcpServerPath": {
+          "type": "string",
+          "default": "./target/release/mcp-server",
+          "description": "Path to the Kaya MCP server executable"
+        },
+        "kaya.autoStart": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically start the MCP server when VSCode opens"
+        },
+        "kaya.statusBarEnabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show Kaya status in status bar"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./"
+  },
+  "devDependencies": {
+    "@types/node": "^18.0.0",
+    "@types/vscode": "^1.80.0",
+    "typescript": "^5.0.0"
+  },
+  "dependencies": {}
+}

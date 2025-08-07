@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "agentic-org.fullname" . }}-config
+  labels:
+    {{- include "agentic-org.labels" . | nindent 4 }}
+data:
+  # Application configuration
+  {{- range $key, $value := .Values.env }}
+  {{ $key }}: {{ $value | quote }}
+  {{- end }}
+  
+  # Database configuration
+  DATABASE_HOST: {{ .Values.config.database.host | quote }}
+  DATABASE_PORT: {{ .Values.config.database.port | quote }}
+  DATABASE_NAME: {{ .Values.config.database.name | quote }}
+  DATABASE_USERNAME: {{ .Values.config.database.username | quote }}
+  
+  {{- if .Values.redis.enabled }}
+  # Redis configuration
+  REDIS_HOST: {{ .Values.config.redis.host | quote }}
+  REDIS_PORT: {{ .Values.config.redis.port | quote }}
+  {{- end }}

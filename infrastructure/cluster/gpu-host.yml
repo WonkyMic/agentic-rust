@@ -1,0 +1,77 @@
+# GPU Host: High-Performance LLM Inference
+version: '3.8'
+services:
+  ollama-gpu:
+    image: ollama/ollama:latest
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+      - /mnt/shared-storage/models:/shared-models
+    environment:
+      - OLLAMA_HOST=0.0.0.0
+      - OLLAMA_NUM_PARALLEL=6
+      - OLLAMA_MAX_LOADED_MODELS=3
+      - NVIDIA_VISIBLE_DEVICES=all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:11434/api/tags"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  redis-l3:
+    image: redis:7-alpine
+    command: redis-server --maxmemory 2gb --maxmemory-policy lru
+    ports:
+      - "6381:6379"
+    volumes:
+      - gpu_redis_data:/data
+    restart: unless-stopped
+
+  model-manager:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+      - ./scripts:/scripts:ro
+    environment:
+      - OLLAMA_HOST=ollama-gpu:11434
+    command: |
+      sh -c '
+      sleep 30
+      /scripts/pull-models.sh
+      while true; do
+        sleep 3600
+        /scripts/model-health-check.sh
+      done'
+    depends_on:
+      - ollama-gpu
+    restart: unless-stopped
+
+  gpu-monitor:
+    image: nvidia/dcgm-exporter:latest
+    ports:
+      - "9400:9400"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    restart: unless-stopped
+
+volumes:
+  ollama_models:
+  gpu_redis_data:
+
+networks:
+  default:
+    name: agentic-gpu

@@ -1,0 +1,50 @@
+# Rust
+/target/
+Cargo.lock
+**/*.rs.bk
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local development
+.env
+*.log
+
+# Runtime data
+data/
+logs/
+temp/
+
+# Personal configuration (exclude from version control)
+config/database-config.json
+config/secrets.toml
+departments/*/config/database-config.json
+claude_desktop_config.json
+*.personal.json
+
+# Private directory - ALL CONTENTS EXCLUDED
+private/
+private/**/*
+
+# Sensitive configuration files
+.env
+.env.local
+.env.production
+config/secrets.*
+!config/secrets.*.example
+cluster-credentials.txt
+*.key
+*.pem
+*.crt
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3

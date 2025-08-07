@@ -1,0 +1,23 @@
+[package]
+name = "agentic-cli"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "agentic"
+path = "src/main.rs"
+
+[dependencies]
+agentic-core = { path = "../core", features = ["postgres"] }
+agentic-orchestrator = { path = "../orchestrator" }
+tokio = { workspace = true }
+clap = { workspace = true }
+anyhow = { workspace = true }
+chrono = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+serde_json = { workspace = true }
+
+[features]
+default = ["postgres"]
+postgres = ["agentic-core/postgres"]
